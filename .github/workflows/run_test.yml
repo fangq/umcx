@@ -156,12 +156,12 @@ jobs:
       - name: Install dependencies (ubuntu-22.04)
         if: ${{ matrix.os == 'ubuntu-22.04' }}
         run: |
-          sudo apt-get install gcc-11 g++-11 gcc-12 g++-12 gcc-11-offload-nvptx gcc-12-offload-nvptx -y
+          sudo apt-get update -qq && sudo apt-get install gcc-11 g++-11 gcc-12 g++-12 gcc-11-offload-nvptx gcc-12-offload-nvptx -y
 
       - name: Install dependencies (ubuntu-24.04)
         if: ${{ matrix.os == 'ubuntu-24.04' }}
         run: |
-          sudo apt-get install gcc-12 g++-12 gcc-13 g++-13 gcc-12-offload-nvptx gcc-13-offload-nvptx -y
+          sudo apt-get update -qq && sudo apt-get install gcc-12 g++-12 gcc-13 g++-13 gcc-12-offload-nvptx gcc-13-offload-nvptx -y
 
       - name: Fix g++-13 missing libgomp accel symlink
         if: ${{ matrix.os == 'ubuntu-24.04' }}
@@ -210,7 +210,7 @@ jobs:
       - name: Installing g++-14
         if: ${{ matrix.os == 'ubuntu-24.04' }}
         run: |
-          sudo apt-get install gcc-14 g++-14 gcc-14-offload-nvptx -y
+          sudo apt-get update -qq && sudo apt-get install gcc-14 g++-14 gcc-14-offload-nvptx -y
 
       - name: Build binary g++-14
         if: ${{ matrix.os == 'ubuntu-24.04' }}
@@ -276,7 +276,7 @@ jobs:
       - name: Install dependencies (ubuntu-24.04)
         if: ${{ matrix.os == 'ubuntu-24.04' }}
         run: |
-          sudo apt-get install clang-17 libomp-17-dev clang-tools-17 -y
+          sudo apt-get update -qq && sudo apt-get install clang-17 libomp-17-dev clang-tools-17 -y
 
       - name: Install CUDA 11.8 toolkit
         if: ${{ runner.os == 'Linux' }}
@@ -308,7 +308,7 @@ jobs:
       - name: Installing clang-18
         if: ${{ matrix.os == 'ubuntu-24.04' }}
         run: |
-          sudo apt-get install clang-18 libomp-18-dev clang-tools-18 -y
+          sudo apt-get update -qq && sudo apt-get install clang-18 libomp-18-dev clang-tools-18 -y
 
       - name: Build binary clang++-18
         if: ${{ matrix.os == 'ubuntu-24.04' }}
